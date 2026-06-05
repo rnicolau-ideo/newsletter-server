@@ -36,5 +36,13 @@ app.post('/clear', (req, res) => {
   res.json({ ok: true });
 });
 
+// Reset a single stream
+app.post('/reset', (req, res) => {
+  const { stream } = req.body;
+  if (!stream || !data.hasOwnProperty(stream)) return res.status(400).json({ error: 'Invalid stream' });
+  data[stream] = null;
+  res.json({ ok: true });
+});
+
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => console.log(`Server running on port ${PORT}`));
